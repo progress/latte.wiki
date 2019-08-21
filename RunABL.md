@@ -1,43 +1,31 @@
-Following is an example of how to use the Run ABL Code task
+# Example
 
 ``` groovy
-
-    import io.gitlab.grabl.*
-    apply plugin: 'io.gitlab.grabl.grabl'
-    apply plugin: 'base'
-
-
-    task createDB(type: CreateDatabase) {
-        dbName = "sports2020"
-        destDir = "${buildDir}/db"
-        sourceDb = "$System.env.DLC/sports2020"
-        largeFiles = true
+// build.gradle 
+buildscript {
+    repositories {
+        flatDir { dirs '/path/to/latte/build/libs/' }
     }
-
-    task connectDB(type: DBConnection) {
-        dependsOn createDB
-        dbName = 'sports2020'
-        dbDir = "${buildDir}/db/"
-        id = 'sports2020'
-        singleUser = true
+    dependencies {
+        // Remember to replace this version number with your own version
+        classpath "oe.espresso.latte:latte:0.2.0"
     }
-
-    task runABL(type : RunAbl) {
-        dependsOn connectDB
-
-        procedure = file("src/abl/ablrun.p").path
-        dbConnections << 'sports2020'
+}
+    
+allprojects {
+    repositories {
+        jcenter()
     }
+}
+    
+apply plugin: 'oe.espresso.latte.latte'
 
-    build {
-        dependsOn runABL
-    }
+task runABL(type: oe.espresso.latte.RunAbl) {
+    dependsOn connectDB
 
-    clean {
-        delete "${buildDir}"
-    }
-
-    defaultTasks 'clean', 'build'
+    procedure = file("src/abl/ablrun.p").path
+    dbConnections << 'sports2020'
+}
 ```
 
 There are a lot of properties available. See the documentation for [PCT Run](https://github.com/Riverside-Software/pct/wiki/PCTRun) for the full set.
@@ -94,20 +82,4 @@ When assigning the environment property, all previous values are removed, and th
     }
 ```
 
-### Using environment variables.
-
-You can set individual environment variables by calling the 'env' function on the RunAbl task.  This accepts two strings, one for the key, and one for the value of the parameter.
-
-When the "env" function is invoked. An environment variable is added to the existing set of environment variables
-
-``` groovy
-    task runABL(type : RunAbl) {
-
-        procedure = file("src/abl/ablrun.p").path
-
-        env ("bob", "marley")
-        env ("jim", "morris")
-    }
-```
-
-
+### [Using Environment Variables](https://github.com/progress/latte/wiki/Configuring-Project-Defaults#configuring-environment-variables)
