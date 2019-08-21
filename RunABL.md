@@ -1,5 +1,3 @@
-
-
 Following is an example of how to use the Run ABL Code task
 
 ``` groovy
