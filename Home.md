@@ -3,25 +3,28 @@
 ## To use this plugin locally:
 
 1. Clone this repository to your local filesystem via the command:
-    - `git clone https://github.com/dambenso/Progress-Grabl.git`
+    - `git clone https://github.com/progress/latte.git`
 
-2. `cd` into the `Progress-Grabl` repository and run `./gradlew build`
-    - This will build up the jars of this plugin in `Progress-Grabl/build/libs`. The version number will the group name + the artifact id + the version number.  This version number may change. if you don't know it, you can find it in the build.gradle file near the top.
+2. Ensure that the DLC environment variable is set to your OpenEdge installation directory.
+    - `export DLC=/path/to/dlc`
+
+3. `cd` into the `latte` repository and run `./gradlew build`
+    - This will build up the jars of this plugin in `latte/build/libs`. The version number will the group name + the artifact id + the version number.  This version number may change and can be found at the tail end of the build log.
     - `./gradlew build` will build jars and run the unit tests. To simply build the jars, run `./gradlew assemble`
 
-3. In your local filesystem, create a gradle standalone project.
+4. In your local filesystem, create a gradle standalone project.
     - This can be done by either running `gradle init` or by simply creating your own `build.gradle` in a directory.
 
-4. Add the folder containing the jars as a repository and add Progress-Grabl to your classpath by adding this code to your `build.gradle`:
+5. Add the folder containing the jars as a repository and add Latte to your classpath by adding this code to your `build.gradle`:
 
 ```
 buildscript {
     repositories {
-        flatDir { dirs '../Progress-Grabl/build/libs/' }
+        flatDir { dirs '/path/to/latte/build/libs/' }
     }
     dependencies {
         // Remember to replace this version number with your own version
-        classpath "io.gitlab.grabl:grabl:0.2.0"
+        classpath "oe.espresso.latte:latte:0.2.0"
     }
 }
     
@@ -31,10 +34,10 @@ allprojects {
     }
 }
     
-apply plugin: 'io.gitlab.grabl.grabl'
+apply plugin: 'oe.espresso.latte.latte'
 ```
 
-5. Now you can use the gradle tasks in that build.gradle, like so:
+6. Now you can use Latte tasks in your project. Here are a few examples:
 
 ```
 apply plugin: 'base'
@@ -46,51 +49,62 @@ abl {
     rcodeDir = 'build/rcode'
 }
     
-// This is a default task found in the original grabl project found here: https://grabl.gitlab.io/
-compileAbl {
-    source('src/abl')
-    include('**/*.p')
-    
-    destinationDir = abl.rcodeDir
-}
-    
-// This is a new task added in Progress-Grabl, all of its options match the PCT task
+// This is a new task added to Latte, all of its options match the PCT task
 // PCTCreateDatabase (found here: https://github.com/Riverside-Software/pct/wiki/PCTCreateDatabase)
-task createDb(type: io.gitlab.grabl.CreateDatabase) {
-    dbName = "foofoo"
-    destDir = "build"
-    sourceDb = '/psc/120/dlc/sports2020.db'
+task createDB(type: oe.espresso.latte.CreateDatabase) {
+    dbName = "sports2020"
+    destDir = "${buildDir}/db"
+    sourceDb = "/path/to/dlc/sports2020.db"
     largeFiles = true
 }
 
-// This is a new task added in Progress-Grabl, all of its options match the PCT task
-// PCTLibrary (found here: https://github.com/Riverside-Software/pct/wiki/PCTLibrary)
-task createPL(type: io.gitlab.grabl.CreateProcedureLibrary) {
-    destFile = 'this.pl'
-    cpInternal = 'UTF-8'
-    defaultExcludes = false
-}
-
-// This is a new task added in Progress-Grabl, all of its options match the PCT task
+// This is a new task added in Latte, all of its options match the PCT task
 // PCTConnection (found here: https://github.com/Riverside-Software/pct/wiki/PCTConnection) 
-// This creates a reusable DBConnection with the id 'foodb'
-task createConnection(type: io.gitlab.grabl.DBConnection) {
+// This creates a reusable DBConnection with the id 'sports2020' that was created
+// in the task above.
+task connectDB(type: oe.espresso.latte.DBConnection) {
+    dependsOn createDB
     dbName = 'sports2020'
-    dbDir = 'testdb/'
-    id = 'foodb'
+    dbDir = "${buildDir}/db/"
+    id = 'sports2020'
     singleUser = true
 }
 
-// This is a new task added in Progress-Grabl, all of its options match the PCT task
+// This is a new task added in Latte, all of its options match the PCT task
 // PCTLoadSchema (found here: https://github.com/Riverside-Software/pct/wiki/PCTLoadSchema) 
 // This example loads all schema files in a folder that ends with a .df into a database.
-// This reuses the database connection of the task createConnection by referring to its id.
-task loadSchema(type: io.gitlab.grabl.LoadSchema) {
-    dependsOn createConnection
+// This uses the database connection of the task connectDB by referring to its id.
+task updateSchema(type: oe.espresso.latte.LoadSchema) {
+    dependsOn connectDB
 
-    source 'schema'
+    source 'src/schema'
     include '*.df'
 
-    refid = "foodb"
+    refid = "sports2020"
+}
+
+// This is a default task found in the original grabl project found 
+// at https://grabl.gitlab.io/
+task compileCode(type: oe.espresso.latte.CompileAblTask) {
+    dependsOn updateSchema
+ 
+    source('src/abl')
+    include('**/*.p')
+
+    dbConnections << 'sports2020'
+
+    destinationDir = file("${buildDir}/compiled")
+}
+
+// This is a new task added in Latte, all of its options match the PCT task
+// PCTLibrary (found here: https://github.com/Riverside-Software/pct/wiki/PCTLibrary)
+task createPL(type: oe.espresso.latte.CreateProcedureLibrary) {
+    dependsOn compileCode
+
+    destFile = "build/foo.pl"
+    basedir = "${buildDir}/compiled"
+    includes= "**/*.r"
 }
 ```
+
+You can run these tasks with the command `./gradlew taskname`, e.g. `./gradlew createPL`.
