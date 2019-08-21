@@ -4,11 +4,10 @@ A task named `abl` is provided where default configuration can be supplied.  The
 ## Configuring the Default PROPATH
 
 ``` gradle
-   abl {
-     // Example PROPATH that includes bin and src directories 
-     propath = files(['bin', 'src'])
-   }
-
+abl {
+    // Example PROPATH that includes bin and src directories 
+    propath = files(['bin', 'src'])
+}
 ```
 
 ## Configuring the Default OpenEdge Installation Directory.  
