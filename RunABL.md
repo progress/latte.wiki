@@ -28,6 +28,12 @@ task runABL(type: oe.espresso.latte.RunAbl) {
 }
 ```
 
+Use the command `./gradlew runABL` to run this example.
+
+On success, `ablrun.p` should be run. 
+
+# Properties
+
 There are a lot of properties available. See the documentation for [PCT Run](https://github.com/Riverside-Software/pct/wiki/PCTRun) for the full set.
 
 # Troubleshooting PCTRun
