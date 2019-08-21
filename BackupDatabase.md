@@ -37,7 +37,9 @@ task backupDatabase(type: oe.espresso.latte.BackupDatabase) {
 }
 ```
 
-For this example, make sure the `DLC` environment variable is correctly set. Use the command `./gradlew backupDatabase` to run this example.
+Use the command `./gradlew backupDatabase` to run this example.
+
+On success, there should be a `sports2020.bk` file in `build/db/` of your project. 
 
 # Properties
 
