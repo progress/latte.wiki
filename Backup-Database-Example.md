@@ -1,40 +1,45 @@
-
-Following is an example of how to use the Backup Database task
+# Example
 
 ``` groovy
-    import io.gitlab.grabl.*
-    apply plugin: 'io.gitlab.grabl.grabl'
-    apply plugin: 'base'
-
-
-    task createDB(type: CreateDatabase) {
-        dbName = "sports2020"
-        destDir = "${buildDir}/db"
-        sourceDb = "$System.env.DLC/sports2020"
-        largeFiles = true
+// build.gradle 
+buildscript {
+    repositories {
+        flatDir { dirs '/path/to/latte/build/libs/' }
     }
-
-
-    task backupDatabase(type: BackupDatabase) {
-        dependsOn createDB
-
-        source = "${buildDir}/db/sports2020.db"
-        target = "${buildDir}/db/sports2020.bk"
-        overwrite = true
+    dependencies {
+        // Remember to replace this version number with your own version
+        classpath "oe.espresso.latte:latte:0.2.0"
     }
-
-    build {
-        dependsOn backupDatabase
+}
+    
+allprojects {
+    repositories {
+        jcenter()
     }
+}
+    
+apply plugin: 'oe.espresso.latte.latte'
 
-    clean {
-        delete "${buildDir}"
-    }
+task createDB(type: oe.espresso.latte.CreateDatabase) {
+    dbName = "sports2020"
+    destDir = "${buildDir}/db"
+    sourceDb = "$System.env.DLC/sports2020"
+    largeFiles = true
+}
 
-    defaultTasks 'clean', 'build'
+
+task backupDatabase(type: oe.espresso.latte.BackupDatabase) {
+    dependsOn createDB
+
+    source = "${buildDir}/db/sports2020.db"
+    target = "${buildDir}/db/sports2020.bk"
+    overwrite = true
+}
 ```
 
-Backup database supports the following properties
+For this example, make sure the `DLC` environment variable is correctly set. Use the command `./gradlew backupDatabase` to run this example.
+
+# Properties
 
 | Property| Description |
 | ------ | ----------- |
