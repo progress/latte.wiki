@@ -30,7 +30,7 @@ task runABL(type: oe.espresso.latte.RunAbl) {
 
 There are a lot of properties available. See the documentation for [PCT Run](https://github.com/Riverside-Software/pct/wiki/PCTRun) for the full set.
 
-### Troubleshooting PCTRun
+# Troubleshooting PCTRun
 
 If your procedure successfully runs, but you still get a PCTRun returned 1 error, then pay attention to the documentation for PCTRun.  It expects that your procedure returns a string indicating the return code.  
 
@@ -49,8 +49,7 @@ return "0"
 
 ```
 
-
-### Enabling the profiler
+# Enabling the profiler
 
 By default the profiler is not enabled when ABL code is executed.  You can enable it using the following example.  The profiler will generate it's output to the specified output. Other options such as listings, enabled, description, coverage, and statistics options are supported.
 
@@ -65,13 +64,13 @@ By default the profiler is not enabled when ABL code is executed.  You can enabl
     }
 ```
 
-## Working with environment variables
+# Working With Environment Variables
 
 It is possible to set environment variables individually or as a map.  The environment variables will be passed to the AVM when it is launched.  The ABL run task starts with the set of environment variables set as defaults assigned through the abl defaults task. Any environment variables assigned at the task replace or add to the default list.
 
 When assigning the environment property, all previous values are removed, and the contents of the environment map are copied internally.
 
-### Environment variable map example
+### Environment Variable Map Example
 
 ``` groovy
     task runABL(type : RunAbl) {
@@ -82,4 +81,6 @@ When assigning the environment property, all previous values are removed, and th
     }
 ```
 
-### [Using Environment Variables](https://github.com/progress/latte/wiki/Configuring-Project-Defaults#configuring-environment-variables)
+### Setting Individual Environment Variables
+
+Please refer to [this article](https://github.com/progress/latte/wiki/Configuring-Project-Defaults#configuring-environment-variables).
