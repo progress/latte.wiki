@@ -81,5 +81,3 @@ On success, your `sports2020.db` in `build` should have a new `active` field in 
 |callbackClass      |Callback class during schema load. Only for OpenEdge 11.3+|None|
 
 † Only one of those attributes is mandatory ‡ Mandatory attribute
-
-Please refer to [PCTLoadSchema](https://github.com/Riverside-Software/pct/wiki/PCTLoadSchema) for more info.
