@@ -8,4 +8,5 @@
   * **[DBConnection](https://github.com/progress/latte/wiki/DBConnection)**
   * **[LoadSchema](https://github.com/progress/latte/wiki/LoadSchema)**
   * **[RunAbl](https://github.com/progress/latte/wiki/RunABL)**
-* **[Wish List](https://github.com/progress/latte/wiki/Wish-List-for-Future-Versions)**
+  * **[CompileABL](https://github.com/progress/latte/wiki/CompileABL)**
+  * **[Wish List](https://github.com/progress/latte/wiki/Wish-List-for-Future-Versions)**
