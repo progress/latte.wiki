@@ -9,13 +9,13 @@
     - `export DLC=/path/to/dlc`
 
 3. `cd` into the `latte` repository and run `./gradlew build`
-    - This will build up the jars of this plugin in `latte/build/libs`. The version number will the group name + the artifact id + the version number.  This version number may change and can be found at the tail end of the build log.
-    - `./gradlew build` will build jars and run the unit tests. To simply build the jars, run `./gradlew assemble`
+    - This builds jars of this plugin in `latte/build/libs`. The version consists of the name, the artifact id, and the version number. The full version is found at the tail end of the build log.
+    - `./gradlew build` builds jars and runs the unit tests. To simply build the jars, run `./gradlew assemble`
 
 4. In your local filesystem, create a gradle standalone project.
     - This can be done by either running `gradle init` or by simply creating your own `build.gradle` in a directory.
 
-5. Add the folder containing the jars as a repository and add Latte to your classpath by adding this code to your `build.gradle`:
+5. Add the folder containing the jars as a repository and add Latte to your classpath so you can apply Latte to your project by adding this code to your `build.gradle`:
 
 ```
 buildscript {
@@ -37,7 +37,7 @@ allprojects {
 apply plugin: 'oe.espresso.latte.latte'
 ```
 
-6. Now you can use Latte tasks in your project. Here are a few examples:
+6. Now you can use Latte tasks in your project. The following are some examples:
 
 ```
 apply plugin: 'base'
@@ -107,4 +107,4 @@ task createPL(type: oe.espresso.latte.CreateProcedureLibrary) {
 }
 ```
 
-You can run these tasks with the command `./gradlew taskname`, e.g. `./gradlew createPL`.
+You can run these tasks with the command `./gradlew taskname`, for example `./gradlew createPL`.
