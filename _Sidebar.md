@@ -2,7 +2,7 @@
 * **[Configuring Project Defaults](https://github.com/progress/latte/wiki/Configuring-Project-Defaults)**
 * **Examples**
   * **[BackupDatabase](https://github.com/progress/latte/wiki/BackupDatabase)**
-  * **[CompileABLTask](https://github.com/progress/latte/wiki/CompileABL)**
+  * **[CompileABLTask](https://github.com/progress/latte/wiki/CompileABLTask)**
   * **[CreateDatabase](https://github.com/progress/latte/wiki/CreateDatabase)**
   * **[CreateOear](https://github.com/progress/latte/wiki/CreateOear)**
   * **[CreateProcedureLibrary](https://github.com/progress/latte/wiki/CreateProcedureLibrary)**
