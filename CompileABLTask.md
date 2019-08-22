@@ -5,6 +5,8 @@ Create a `foo.p` in a folder `src/abl`:
 MESSAGE "hello".
 ```
 
+Add this code to your project's `build.gradle`:
+
 ``` groovy
 // build.gradle 
 buildscript {
