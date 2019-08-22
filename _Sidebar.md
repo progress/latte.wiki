@@ -4,5 +4,6 @@
   * **[BackupDatabase](https://github.com/progress/latte/wiki/BackupDatabase)**
   * **[CreateDatabase](https://github.com/progress/latte/wiki/CreateDatabase)**
   * **[CreateProcedureLibrary](https://github.com/progress/latte/wiki/CreateProcedureLibrary)**
+  * **[DBConnection](https://github.com/progress/latte/wiki/DBConnection)**
   * **[RunAbl](https://github.com/progress/latte/wiki/RunABL)**
 * **[Wish List](https://github.com/progress/latte/wiki/Wish-List-for-Future-Versions)**
