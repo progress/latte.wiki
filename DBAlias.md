@@ -24,7 +24,8 @@
             singleUser: true
         ], _ as Closure)
 
-    }```
+    }
+```
 
 Use the command `./gradlew DBConnectionTest` to run this example.
 
