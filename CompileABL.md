@@ -27,9 +27,9 @@
     }
 ```
 
-Use the command `./gradlew DBConnectionTest` to run this example.
+Use the command `./gradlew CompileAblTask` to run this example.
 
-On success, there should be a connection to Foo2 for sports2020/sports2000. 
+On success, there should be rcode files matching .pw files found across the defined propath. 
 
 # Properties
 
