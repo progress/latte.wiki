@@ -39,4 +39,4 @@ On success, there should be rcode files matching .[pw] files found across the de
 | ---------------- | ----------- |
 | destinationDir   | Required. Directory to store generated rcode files. |
 | propath          | Required. Path to search for .[pw] files . |
-|dbConnections     | Required.  Database to connect to to perform compilation task|
+| dbConnections    | Required.  Database to connect to to perform compilation task|
