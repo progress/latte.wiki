@@ -17,7 +17,7 @@
 
 5. Add the folder containing the jars as a repository and add Latte to your classpath so you can apply Latte to your project by adding this code to your `build.gradle`:
 
-```
+```groovy
 buildscript {
     repositories {
         flatDir { dirs '/path/to/latte/build/libs/' }
@@ -39,7 +39,7 @@ apply plugin: 'oe.espresso.latte.latte'
 
 6. Now you can use Latte tasks in your project. The following are some examples:
 
-```
+```groovy
 apply plugin: 'base'
 
 // This sets some global variables to the plugin, such as propath and where 
