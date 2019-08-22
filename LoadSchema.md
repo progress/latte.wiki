@@ -18,7 +18,8 @@ cpstream=ISO8859-1
 
 ```
 
-In your project's `build.gradle`:
+Add this to your project's build.gradle:
+
 ``` groovy
 // build.gradle 
 buildscript {
