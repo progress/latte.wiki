@@ -68,7 +68,7 @@ task updateSchema(type: oe.espresso.latte.LoadSchema) {
 
 Use the command `./gradlew updateSchema` to run this example.
 
-On success, your `sports2020.db` in `build` should have a `Customers` table with a new `active` field.
+On success, your `sports2020.db` in `build` should have a new `active` field in the existing `Customers` table.
 
 # Properties
 
