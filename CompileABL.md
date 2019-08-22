@@ -1,40 +1,42 @@
 # Example
 
 ``` groovy
- def "create a dbconnection with an alias" () {
-        given: "an instanceof DBConnection"
-        task.dbName = "sports2000"
-        task.dbDir = "testdb/"
-        task.id = "aliasdb"
-        task.singleUser = true
-        task.alias("foo2") {
-            noError = true
+  @TaskAction
+    def compile() {
+        this.destinationDir.mkdirs()
+
+        def args = [:]
+
+        if (dlcHome)
+            args.put('dlcHome', dlcHome.path)
+
+        args.put("destDir", destinationDir.path)
+
+        args.putAll(compileArgs)
+
+        project.ant.PCTCompile(*:args) {
+            if (this.propath && !this.propath.isEmpty()) {
+                this.propath.addToAntBuilder(delegate, 'propath')
+            }
+
+            if (dbConnections.size() > 5) {
+                option(name: '-h', value: dbConnections.size().toString())
+            }
+            dbConnections.each { DBConnection(refid: it) }
+
+            this.source.addToAntBuilder(delegate, null, AntType.FileSet)
         }
-
-        when : "an alias is created for a database"
-        task.connect()
-
-        then: "DBConnection has an alias configured correctly"
-        task.aliases.get(0).name == "foo2"
-        task.aliases.get(0).noError == true
-        1 *  ant.DBConnection([
-            dbName: "sports2000",
-            dbDir: "testdb/",
-            id: "aliasdb",
-            singleUser: true
-        ], _ as Closure)
-
     }
 ```
 
 Use the command `./gradlew CompileAblTask` to run this example.
 
-On success, there should be rcode files matching .pw files found across the defined propath. 
+On success, there should be rcode files matching .[pw] files found across the defined propath. 
 
 # Properties
 
-| Property| Description |
-| ------ | ----------- |
-| name   | Required. Name of the alias provided for the database. |
-| noError | Optional. Implies no error generated when connecting to the database. |
-
+| Property         | Description |
+| ---------------- | ----------- |
+| destinationDir   | Required. Directory to store generated rcode files. |
+| propath          | Required. Path to search for .[pw] files . |
+|dbConnections     | Required.  Database to connect to to perform compilation task|
