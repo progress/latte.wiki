@@ -75,7 +75,7 @@ If successful, your `sports2020.db` in `build` should have a new `active` field 
 | **Attribute**| **Required** | **Description**|**Default value**|
 |:-------------|:---------------|:---------------|:---------------:|
 | srcFile      | Yes | DF file to be loaded|None|
-|unfreeze      | No | Unfreeze the tables in the database before loading the schema, then refreeze everything that was unfrozen after the load.|False|
+|unfreeze      | No | Unfreeze the tables in the database before loading the schema, then refreeze everything that was unfrozen after the load|False|
 |onlineChanges | No | Relaxes requirements to apply online changes (use `SESSION:SCHEMA-CHANGE = 'NEW OBJECTS'`). |False|
-|commitWhenErrors| No | Commits transaction even if there are errors. If set to true and there are errors, it just displays a warning. If set to false and there are errors, build fails.|False|
+|commitWhenErrors| No | Commits transaction even if there are errors. If set to true and there are errors, it just displays a warning. If set to false and there are errors, build fails|False|
 |callbackClass | No | Callback class during schema load. Only for OpenEdge 11.3+|None|
