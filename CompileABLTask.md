@@ -1,11 +1,11 @@
 # Example
 
-Create a `foo.p` in a folder `src/abl`:
+Create a `foo.p` file in a folder `src/abl`:
 ```
 MESSAGE "hello".
 ```
 
-Add this code to your project's `build.gradle`:
+Add this code to the `build.gradle` in your project:
 
 ``` groovy
 // build.gradle 
