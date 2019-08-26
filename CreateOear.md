@@ -35,17 +35,15 @@ Please refer to the `latte-examples` repository for an example of the files this
 
 Use the command `./gradlew createOear` to run this example.
 
-On success, there should be a `POS.oear` in your `build` folder.
+If successful, there should be a `POS.oear` in your `build` folder.
 
 # Properties
 
-| **Attribute**| **Description**|**Default value**|
-|:-------------|:---------------|:---------------:|
-| projectDir ‡ |The root directory of the PDSOE project |None|
-| projectName ‡|The name of the PDSOE project and the name of the .oear to be produced |None|
-| webappsDirs ‡|An array of directories of .war files to be deployed |None|
-| oearPath    ‡|The output location of the .oear |None|
-| pfDir        |A directory containing .pf files to be used on deployment|None|
-| plDirs       |An array of directories of .pl's to be added|None|
-
-† Only one of those attributes is mandatory ‡ Mandatory attribute
+| **Attribute**| **Required** | **Description**|**Default value**|
+|:-------------|:---------------|:---------------|:---------------:|
+| projectDir  | Yes | The root directory of the PDSOE project |None|
+| projectName | Yes | The name of the PDSOE project and the name of the .oear to be produced |None|
+| webappsDirs | Yes | An array of directories of .war files to be deployed |None|
+| oearPath    | Yes | The output location of the .oear |None|
+| pfDir       | No | A directory containing .pf files to be used on deployment|None|
+| plDirs      | No | An array of directories of .pl's to be added|None|
