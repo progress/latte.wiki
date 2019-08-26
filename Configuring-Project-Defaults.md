@@ -20,7 +20,7 @@ abl {
 }
 ```
 
-This will specify the `dlcHome` value for all tasks that do not specify the `dlcHome` property.  You can override the `dlcHome` for each individual task, like so:
+This specifies the `dlcHome` value for all tasks that do not specify the `dlcHome` property.  You can override the `dlcHome` for each individual task, like so:
 
 ``` gradle
 task runAbl(type : oe.espresso.latte.RunAbl) {
