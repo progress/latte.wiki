@@ -18,7 +18,7 @@ cpstream=ISO8859-1
 
 ```
 
-Add this to your project's build.gradle:
+Add this to your the `build.gradle` of your project:
 
 ``` groovy
 // build.gradle 
@@ -68,16 +68,14 @@ task updateSchema(type: oe.espresso.latte.LoadSchema) {
 
 Use the command `./gradlew updateSchema` to run this example.
 
-On success, your `sports2020.db` in `build` should have a new `active` field in the existing `Customers` table.
+If successful, your `sports2020.db` in `build` should have a new `active` field in the existing `Customers` table.
 
 # Properties
 
-| **Attribute**| **Description**|**Default value**|
-|:-------------|:---------------|:---------------:|
-| srcFile ‡    |DF file to be loaded|None|
-|unfreeze      |Unfreeze the tables in the database before loading the schema, then refreeze everything that was unfrozen after the load.|False|
-|onlineChanges |Relaxes requirements to apply online changes (use `SESSION:SCHEMA-CHANGE = 'NEW OBJECTS'`). |False|
-|commitWhenErrors|Commits transaction even if there are errors. If set to true and there are errors, it just displays a warning. If set to false and there are errors, build fails.|False|
-|callbackClass      |Callback class during schema load. Only for OpenEdge 11.3+|None|
-
-† Only one of those attributes is mandatory ‡ Mandatory attribute
+| **Attribute**| **Required** | **Description**|**Default value**|
+|:-------------|:---------------|:---------------|:---------------:|
+| srcFile      | Yes | DF file to be loaded|None|
+|unfreeze      | No | Unfreeze the tables in the database before loading the schema, then refreeze everything that was unfrozen after the load.|False|
+|onlineChanges | No | Relaxes requirements to apply online changes (use `SESSION:SCHEMA-CHANGE = 'NEW OBJECTS'`). |False|
+|commitWhenErrors| No | Commits transaction even if there are errors. If set to true and there are errors, it just displays a warning. If set to false and there are errors, build fails.|False|
+|callbackClass | No | Callback class during schema load. Only for OpenEdge 11.3+|None|
