@@ -30,7 +30,7 @@ task runABL(type: oe.espresso.latte.RunAbl) {
 
 Use the command `./gradlew runABL` to run this example.
 
-On success, `ablrun.p` should be run. 
+If successful, `ablrun.p` should be run. 
 
 # Properties
 
@@ -57,7 +57,7 @@ return "0"
 
 # Enabling the profiler
 
-By default the profiler is not enabled when ABL code is executed.  You can enable it using the following example.  The profiler will generate it's output to the specified output. Other options such as listings, enabled, description, coverage, and statistics options are supported.
+By default the profiler is not enabled when ABL code is executed.  You can enable it using the following example.  The profiler generates its output to the specified output. Other options such as listings, enabled, description, coverage, and statistics options are supported.
 
 ``` groovy
     task runABL(type : RunAbl) {
@@ -72,7 +72,7 @@ By default the profiler is not enabled when ABL code is executed.  You can enabl
 
 # Working With Environment Variables
 
-It is possible to set environment variables individually or as a map.  The environment variables will be passed to the AVM when it is launched.  The ABL run task starts with the set of environment variables set as defaults assigned through the abl defaults task. Any environment variables assigned at the task replace or add to the default list.
+It is possible to set environment variables individually or as a map.  The environment variables is passed to the AVM when it is launched.  The ABL run task starts with the set of environment variables set as defaults assigned through the abl defaults task. Any environment variables assigned at the task replace or add to the default list.
 
 When assigning the environment property, all previous values are removed, and the contents of the environment map are copied internally.
 
