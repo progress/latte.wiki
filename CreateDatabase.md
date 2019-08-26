@@ -39,7 +39,7 @@ If successful, there should be a `sports2020.db` file in `build/db` of your proj
 |:-------------|:-------------|:---------------|:---------------:|
 | dbName     | Yes | Database name |None|
 |destDir       | No | Destination directory where to create the database|Project basedir|
-|sourceDb      | No | Copy specified DB to target DB.|If attribute is not provided, the empty DB will be used|
+|sourceDb      | No | Copy specified DB to target DB.|If attribute is not provided, the empty DB is used|
 |schemaFile    | No | Initial dump file(s) to load into database. Separate dump filenames with commas. Files are resolved first as an absolute path, then relative to base directory. Wildcards are not expanded|None|
 |structFile    | No | Structure description file|None|
 |blockSize     | No | Block size in kilobytes (1, 2, 4 or 8). Can't be used with sourceDb attribute|8|
