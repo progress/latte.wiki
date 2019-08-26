@@ -65,8 +65,8 @@ If successful, there should be a `foo.r` in `build/compiled` of your project.
 
 | **Attribute**| **Required** | **Description**| **Default value**|
 |:-------------|:---------------|:---------------|:----------------:|
-|dbName †       | Yes, if paramFile is not set | Database physical name|None|
-|paramFile †    | Yes, if dbName is not set | Parameter file (-pf parameter). If paramFile is set and dbName is unset, paramFile is always in first position. If both paramFile and dbName are set, dbName is in first position and paramFile in second position. Don't define multiple database connections in a single paramFile, this can lead to unexpected behavior|None|
+|dbName       | Yes, if paramFile is not set | Database physical name|None|
+|paramFile    | Yes, if dbName is not set | Parameter file (-pf parameter). If paramFile is set and dbName is unset, paramFile is always in first position. If both paramFile and dbName are set, dbName is in first position and paramFile in second position. Don't define multiple database connections in a single paramFile, this can lead to unexpected behavior|None|
 |dbDir         | No | Directory where database is physically located (relative to baseDir)|None |
 |dbPort        | No | TCP port to connect to (-S parameter)|None|
 |protocol      | No | Protocol to use (-N parameter)|None|
