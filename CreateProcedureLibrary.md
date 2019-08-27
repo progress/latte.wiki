@@ -1,26 +1,15 @@
 # Example
 
 ``` groovy
-// build.gradle 
-buildscript {
-    repositories {
-        flatDir { dirs '/path/to/latte/build/libs/' }
-    }
-    dependencies {
-        // Remember to replace this version number with your own version
-        classpath "oe.espresso.latte:latte:0.2.0"
-    }
-}
-    
-allprojects {
-    repositories {
-        jcenter()
-    }
-}
-    
-apply plugin: 'oe.espresso.latte.latte'
 
-task createPL(type: oe.espresso.latte.CreateProcedureLibrary) {
+plugins {
+  id "oe.espress.latte" version "0.2.0"
+}
+
+import oe.espreso.latte.*
+
+
+task createPL(type: CreateProcedureLibrary) {
 
     destFile = "build/foo.pl"
     basedir = "/path/to/some/dir/with/rcode"
