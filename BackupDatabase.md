@@ -2,17 +2,11 @@
 
 ``` groovy
 
-import oe.espresso.latte.*
-    
-allprojects {
-    repositories {
-        jcenter()
-    }
-}
-    
 plugins {
   id "oe.espresso.latte" version "0.2.0"
 }
+
+import oe.espresso.latte.*   
 
 task createDB(type: CreateDatabase) {
     dbName = "sports2020"
