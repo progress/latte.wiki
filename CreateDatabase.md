@@ -1,16 +1,6 @@
 # Example
 
 ``` groovy
-// build.gradle 
-buildscript {
-    repositories {
-        flatDir { dirs '/path/to/latte/build/libs/' }
-    }
-    dependencies {
-        // Remember to replace this version number with your own version
-        classpath "oe.espresso.latte:latte:0.2.0"
-    }
-}
     
 allprojects {
     repositories {
@@ -18,9 +8,13 @@ allprojects {
     }
 }
     
-apply plugin: 'oe.espresso.latte.latte'
+plugins {
+  id "oe.espresso.latte" version "0.2.0"
+}
 
-task createDB(type: oe.espresso.latte.CreateDatabase) {
+import oe.espresso.latte.*
+
+task createDB(type: CreateDatabase) {
     dbName = "sports2020"
     destDir = "${buildDir}/db"
     sourceDb = "$System.env.DLC/sports2020"
