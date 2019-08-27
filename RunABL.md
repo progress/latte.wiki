@@ -1,26 +1,14 @@
 # Example
 
 ``` groovy
-// build.gradle 
-buildscript {
-    repositories {
-        flatDir { dirs '/path/to/latte/build/libs/' }
-    }
-    dependencies {
-        // Remember to replace this version number with your own version
-        classpath "oe.espresso.latte:latte:0.2.0"
-    }
-}
-    
-allprojects {
-    repositories {
-        jcenter()
-    }
-}
-    
-apply plugin: 'oe.espresso.latte.latte'
 
-task runABL(type: oe.espresso.latte.RunAbl) {
+plugins {
+  id "oe.espresso.latte" version "0.2.0"
+}    
+
+import oe.espresso.latte.*
+
+task runABL(type: RunAbl) {
     dependsOn connectDB
 
     procedure = file("src/abl/ablrun.p").path
