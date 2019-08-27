@@ -21,34 +21,22 @@ cpstream=ISO8859-1
 Add this to your the `build.gradle` of your project:
 
 ``` groovy
-// build.gradle 
-buildscript {
-    repositories {
-        flatDir { dirs '/path/to/latte/build/libs/' }
-    }
-    dependencies {
-        // Remember to replace this version number with your own version
-        classpath "oe.espresso.latte:latte:0.2.0"
-    }
-}
-    
-allprojects {
-    repositories {
-        jcenter()
-    }
-}
-    
-apply plugin: 'oe.espresso.latte.latte'
-apply plugin: 'base'
 
-task createDB(type: oe.espresso.latte.CreateDatabase) {
+plugins {
+  id "oe.espress.latte" version "0.2.0"
+  id "base"
+}    
+
+import oe.espreso.latte.*
+
+task createDB(type: CreateDatabase) {
     dbName = "sports2020"
     destDir = "${buildDir}"
     sourceDb = '/path/to/your/dlc/sports2020.db'
     largeFiles = true
 }
 
-task connectDB(type: oe.espresso.latte.DBConnection) {
+task connectDB(type: DBConnection) {
     dependsOn createDB
     dbName = 'sports2020'
     dbDir = "${buildDir}"
@@ -56,7 +44,7 @@ task connectDB(type: oe.espresso.latte.DBConnection) {
     singleUser = true
 }
 
-task updateSchema(type: oe.espresso.latte.LoadSchema) {
+task updateSchema(type: LoadSchema) {
     dependsOn connectDB
 
     source 'path/to/folder/that/has/the/delta/file'
