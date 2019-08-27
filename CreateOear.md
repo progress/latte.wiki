@@ -1,27 +1,15 @@
 # Example
 
 ``` groovy
-// build.gradle 
-buildscript {
-    repositories {
-        flatDir { dirs '/path/to/latte/build/libs/' }
-    }
-    dependencies {
-        // Remember to replace this version number with your own version
-        classpath "oe.espresso.latte:latte:0.2.0"
-    }
-}
-    
-allprojects {
-    repositories {
-        jcenter()
-    }
-}
-    
-apply plugin: 'oe.espresso.latte.latte'
-apply plugin: 'base'
 
-task createOear(type: oe.espresso.latte.CreateOear) {
+plugins {
+  id "oe.espresso.latte" version "0.2.0"
+  id "base"
+}    
+
+import oe.espresso.latte.*
+
+task createOear(type: CreateOear) {
     projectDir = 'src/oe-services'
     projectName = 'POS'
     webappsDirs = ['src/war']
