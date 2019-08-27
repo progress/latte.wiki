@@ -8,24 +8,20 @@ MESSAGE "hello".
 Add this code to the `build.gradle` in your project:
 
 ``` groovy
-// build.gradle 
-buildscript {
-    repositories {
-        flatDir { dirs '/path/to/latte/build/libs/' }
-    }
-    dependencies {
-        // Remember to replace this version number with your own version
-        classpath "oe.espresso.latte:latte:0.2.0"
-    }
-}
     
+import oe.espresso.latte.*
+
+plugins {
+  id "oe.espresso.latte" version "0.2.0"
+}
+
 allprojects {
     repositories {
         jcenter()
     }
 }
 
-task compileCode(type: oe.espresso.latte.CompileAblTask) {
+task compileCode(type: CompileAblTask) {
     dependsOn updateSchema
  
     source('src/abl')
