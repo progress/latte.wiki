@@ -3,14 +3,6 @@
 ``` groovy
 
 import oe.espresso.latte.*
-
-// build.gradle 
-buildscript {
-    dependencies {
-        // Remember to replace this version number with your own version
-        classpath "oe.espresso.latte:latte:0.2.0"
-    }
-}
     
 allprojects {
     repositories {
@@ -18,7 +10,7 @@ allprojects {
     }
 }
     
-apply plugin: 'oe.espresso.latte.latte'
+apply plugin: 'oe.espresso.latte'
 
 task createDB(type: CreateDatabase) {
     dbName = "sports2020"
