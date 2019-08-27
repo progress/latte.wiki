@@ -10,7 +10,9 @@ allprojects {
     }
 }
     
-apply plugin: 'oe.espresso.latte'
+plugins {
+  id "oe.espresso.latte" version "0.2.0"
+}
 
 task createDB(type: CreateDatabase) {
     dbName = "sports2020"
