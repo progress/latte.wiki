@@ -18,6 +18,8 @@
 5. Add the folder containing the jars as a repository and add Latte to your classpath so you can apply Latte to your project by adding this code to your `build.gradle`:
 
 ```groovy
+import oe.espresso.latte.*
+
 buildscript {
     repositories {
         flatDir { dirs '/path/to/latte/build/libs/' }
@@ -34,7 +36,7 @@ allprojects {
     }
 }
     
-apply plugin: 'oe.espresso.latte.latte'
+apply plugin: 'oe.espresso.latte'
 ```
 
 6. Now you can use Latte tasks in your project. The following are some examples:
@@ -51,7 +53,7 @@ abl {
     
 // This is a new task added to Latte, all of its options match the PCT task
 // PCTCreateDatabase (found here: https://github.com/Riverside-Software/pct/wiki/PCTCreateDatabase)
-task createDB(type: oe.espresso.latte.CreateDatabase) {
+task createDB(type: CreateDatabase) {
     dbName = "sports2020"
     destDir = "${buildDir}/db"
     sourceDb = "/path/to/dlc/sports2020.db"
@@ -62,7 +64,7 @@ task createDB(type: oe.espresso.latte.CreateDatabase) {
 // PCTConnection (found here: https://github.com/Riverside-Software/pct/wiki/PCTConnection) 
 // This creates a reusable DBConnection with the id 'sports2020' that was created
 // in the task above.
-task connectDB(type: oe.espresso.latte.DBConnection) {
+task connectDB(type: DBConnection) {
     dependsOn createDB
     dbName = 'sports2020'
     dbDir = "${buildDir}/db/"
@@ -74,7 +76,7 @@ task connectDB(type: oe.espresso.latte.DBConnection) {
 // PCTLoadSchema (found here: https://github.com/Riverside-Software/pct/wiki/PCTLoadSchema) 
 // This example loads all schema files in a folder that ends with a .df into a database.
 // This uses the database connection of the task connectDB by referring to its id.
-task updateSchema(type: oe.espresso.latte.LoadSchema) {
+task updateSchema(type: LoadSchema) {
     dependsOn connectDB
 
     source 'src/schema'
@@ -85,7 +87,7 @@ task updateSchema(type: oe.espresso.latte.LoadSchema) {
 
 // This is a default task found in the original grabl project found 
 // at https://grabl.gitlab.io/
-task compileCode(type: oe.espresso.latte.CompileAblTask) {
+task compileCode(type: CompileAblTask) {
     dependsOn updateSchema
  
     source('src/abl')
@@ -98,7 +100,7 @@ task compileCode(type: oe.espresso.latte.CompileAblTask) {
 
 // This is a new task added in Latte, all of its options match the PCT task
 // PCTLibrary (found here: https://github.com/Riverside-Software/pct/wiki/PCTLibrary)
-task createPL(type: oe.espresso.latte.CreateProcedureLibrary) {
+task createPL(type: CreateProcedureLibrary) {
     dependsOn compileCode
 
     destFile = "build/foo.pl"
