@@ -8,18 +8,12 @@ MESSAGE "hello".
 Add this code to the `build.gradle` in your project:
 
 ``` groovy
-    
-import oe.espresso.latte.*
 
 plugins {
   id "oe.espresso.latte" version "0.2.0"
 }
-
-allprojects {
-    repositories {
-        jcenter()
-    }
-}
+    
+import oe.espresso.latte.*
 
 task compileCode(type: CompileAblTask) {
     dependsOn updateSchema
