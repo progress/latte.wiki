@@ -2,12 +2,6 @@
 
 ``` groovy
     
-allprojects {
-    repositories {
-        jcenter()
-    }
-}
-    
 plugins {
   id "oe.espresso.latte" version "0.2.0"
 }
