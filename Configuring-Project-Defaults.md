@@ -1,5 +1,5 @@
 
-A task named `abl` is provided where default configuration can be supplied.  These defaults will apply to all tasks that support the named property.  For example, PCTRun supports propath, env, and database connections that can be specified at the default level.
+A task named `abl` is provided where default configuration can be supplied.  These defaults will apply to all tasks that support the named property.  For example, the compilation of ABL supports propath, env, and database connections that can be specified at the default level.
 
 ## Configuring the Default PROPATH
 
