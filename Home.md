@@ -20,7 +20,7 @@
 ```groovy
 import oe.espresso.latte.*
 
-dependencies {
+buildscript {
     repositories {
         flatDir { dirs '/path/to/latte/build/libs/' }
     }
