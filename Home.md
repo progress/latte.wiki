@@ -21,16 +21,21 @@
 import oe.espresso.latte.*
 
 buildscript {
+
     repositories {
-        flatDir { dirs '/path/to/latte/build/libs/' }
+        flatDir {
+          dirs '../latte/build/libs/'
+        }
     }
-    dependencies {
-        // Remember to replace this version number with your own version
-        implementation 'oe.espresso.latte:latte:0.2.0'
-    }
+
+
+  dependencies {
+    classpath "oe.espresso.latte:latte:0.2.0"
+  }
 }
-    
-apply plugin: 'oe.espresso.latte'
+
+apply plugin: 'oe.espresso.latte.latte'
+
 ```
 
 6. Now you can use Latte tasks in your project. The following are some examples:
