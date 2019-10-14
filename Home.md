@@ -20,13 +20,14 @@
 ```groovy
 import oe.espresso.latte.*
 
-
-repositories {
-    flatDir { dirs '/path/to/latte/build/libs/' }
-}
 dependencies {
-    // Remember to replace this version number with your own version
-   implementation 'oe.espresso.latte:latte:0.2.0'
+    repositories {
+        flatDir { dirs '/path/to/latte/build/libs/' }
+    }
+    dependencies {
+        // Remember to replace this version number with your own version
+        implementation 'oe.espresso.latte:latte:0.2.0'
+    }
 }
     
 apply plugin: 'oe.espresso.latte'
