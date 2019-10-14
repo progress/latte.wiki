@@ -24,7 +24,7 @@ buildscript {
 
     repositories {
         flatDir {
-          dirs '../latte/build/libs/'
+          dirs '/pathe/to/latte/build/libs/'
         }
     }
 
