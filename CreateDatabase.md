@@ -3,7 +3,7 @@
 ``` groovy
     
 plugins {
-  id "oe.espresso.latte" version "0.2.0"
+  id "oe.espresso.latte" version "0.2.3"
 }
 
 import oe.espresso.latte.*
