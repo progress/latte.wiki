@@ -34,7 +34,7 @@ buildscript {
   }
 }
 
-apply plugin: 'oe.espresso.latte.latte'
+apply plugin: 'oe.espresso.latte'
 
 ```
 
