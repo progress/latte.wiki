@@ -30,7 +30,7 @@ buildscript {
 
 
   dependencies {
-    classpath "oe.espresso.latte:latte:0.2.3"
+    classpath "oe.espresso.latte:latte:<version>"
   }
 }
 
