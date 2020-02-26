@@ -3,7 +3,7 @@
 ``` groovy
 
 plugins {
-  id "oe.espress.latte" version "0.2.3"
+  id "oe.espress.latte" version "<version>"
   id "base"
 }    
 
