@@ -67,5 +67,23 @@ task runAbl(type: oe.espresso.latte.RunAbl) {
 }
 ```
 
+## Retrieving OpenEdge version
 
+You can retrieve the OpenEdge version from the abl extension.  You can use the following properties
+
+* major - returns major version number as a string
+* minor - returns minor version number as a string
+* revision - returns revision patch number as a string
+* full - returns full version string fetched from $DLC/version as a string
+* rcode - returns the openedge r-code version as a string
+* bitness - returns either "64" or "32" as a string
+
+
+``` gradle
+
+task printVersion() {
+   println 'OpenEdge version (major = $abl.version.major, minor = $abl.version.minor, revision = $abl.version.revision '
+}
+
+```
 
