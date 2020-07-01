@@ -1,15 +1,12 @@
 ## This is an experimental feature and does not necessarily work properly.
 
+When this was written, the oear creation task in Openedge 12 had not been written yet.  this needs rewrite to support the ant task that is now built into the product.
+
 # Example
 
 ``` groovy
 
-plugins {
-  id "oe.espresso.latte" version "0.2.3"
-  id "base"
-}    
 
-import oe.espresso.latte.*
 
 task createOear(type: CreateOear) {
     projectDir = 'src/oe-services'
