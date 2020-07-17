@@ -24,6 +24,13 @@ If successful, `ablrun.p` should be run.
 
 There are a lot of properties available. See the documentation for [PCT Run](https://github.com/Riverside-Software/pct/wiki/PCTRun) for the full set.
 
+The important onces
+
+By default _progress will be used to run programs.  Specify graphicalMode = true if you want to run prowin instead.
+```
+graphicalMode = true
+```
+
 # Troubleshooting PCTRun
 
 If your procedure successfully runs, but you still get a PCTRun returned 1 error, then pay attention to the documentation for PCTRun.  It expects that your procedure returns a string indicating the return code.  
