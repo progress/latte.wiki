@@ -20,7 +20,7 @@ task createPL(type: CreateProcedureLibrary) {
 
 Use the command `./gradlew createPL` to run this example.
 
-If successful, there should be a `foo.db` file in `build` of your project. 
+If successful, there should be a `foo.pl` file in `build` of your project. 
 
 # Properties
 
