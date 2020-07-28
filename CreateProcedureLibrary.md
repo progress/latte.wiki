@@ -12,7 +12,7 @@ import oe.espreso.latte.*
 task createPL(type: CreateProcedureLibrary) {
 
     destFile = "build/foo.pl"
-    basedir = "/path/to/some/dir/with/rcode"
+    baseDir = "/path/to/some/dir/with/rcode"
     includes= "**/*.r"
 }
 
@@ -34,7 +34,7 @@ If successful, there should be a `foo.db` file in `build` of your project.
 |cpStream      | No | Stream code page (-cpstream parameter)|None|
 |cpColl        | No | Collation table (-cpcoll parameter)|None|
 |cpCase        | No | Case table (-cpcase parameter)|None|
-|basedir       | No | The directory from which to store the files.|None|
+|baseDir       | No | The directory from which to store the files.|None|
 |includes      | No | Comma- or space-separated list of patterns of files that must be included. All files are included when omitted|None|
 |includesFile  | No | The name of a file. Each line of this file is taken to be an include pattern|None|
 |excludes      | No | Comma- or space-separated list of patterns of files that must be excluded. No files (except default excludes) are excluded when omitted|None|
