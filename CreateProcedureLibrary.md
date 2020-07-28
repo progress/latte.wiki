@@ -34,7 +34,7 @@ If successful, there should be a `foo.pl` file in `build` of your project.
 |cpStream      | No | Stream code page (-cpstream parameter)|None|
 |cpColl        | No | Collation table (-cpcoll parameter)|None|
 |cpCase        | No | Case table (-cpcase parameter)|None|
-|baseDir       | No | The directory from which to store the files.|None|
+|baseDir       | Yes| The directory from which to store the files.|None|
 |includes      | No | Comma- or space-separated list of patterns of files that must be included. All files are included when omitted|None|
 |includesFile  | No | The name of a file. Each line of this file is taken to be an include pattern|None|
 |excludes      | No | Comma- or space-separated list of patterns of files that must be excluded. No files (except default excludes) are excluded when omitted|None|
