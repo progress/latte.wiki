@@ -69,3 +69,18 @@ If successful, there should be a `foo.r` in `build/compiled` of your project.
 |singleUser    | No | Open the database in single-user mode (-1 parameter)|False|
 
 Please refer to [PCTConnection](https://github.com/Riverside-Software/pct/wiki/PCTConnection) for more information.
+
+## Alias
+
+Database alias' are handled through the _alias_ function.  You can add multiple alias' to a database connection by calling the function multiple times.
+
+```
+
+task connectDB(type: DBConnection) {
+    dbName = 'sports2020'
+    id = 'sports2020'
+    alias 'sports2000'
+    alias 'sports2k'
+}
+
+```
